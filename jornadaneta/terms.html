@@ -6,19 +6,22 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Términos de Servicio de Jornada Neta / Terms of Service / Termos de Serviço">
 <title>Términos de Servicio — Jornada Neta</title>
+<meta name="theme-color" content="#09090B">
+<link rel="icon" type="image/png" href="https://jornada-neta-web.pages.dev/assets/favicon.png">
 <style>
-  :root { --bg:#0f1512; --card:#18211c; --line:#2a352f; --text:#eef2ea; --muted:#a9b8ad; --accent:#f28c38; }
+  :root { --bg:#09090B; --card:#121215; --line:#27272A; --text:#FAFAFA; --muted:#A1A1AA; --accent:#C6F135; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
   header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
-  .brand { font-weight:700; font-size:1.05rem; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; }
+  .brand img { border-radius:10px; }
   .brand span { color:var(--accent); }
   nav.lang { display:flex; gap:6px; }
   nav.lang button { min-width:48px; min-height:40px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font:600 .9rem/1 inherit; cursor:pointer; }
-  nav.lang button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#1a120a; }
-  article { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:24px 20px; }
+  nav.lang button[aria-pressed="true"] { background:rgba(198,241,53,.22); border-color:rgba(198,241,53,.45); color:var(--accent); }
+  article { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 20px; }
   h1 { font-size:1.6rem; line-height:1.25; margin:0 0 4px; }
   h2 { font-size:1.1rem; margin:28px 0 8px; color:var(--accent); }
   .meta { color:var(--muted); font-size:.9rem; margin:0 0 8px; }
@@ -32,7 +35,7 @@
 <body>
 <main>
   <header>
-    <div class="brand">Jornada <span>Neta</span></div>
+    <div class="brand"><img src="https://jornada-neta-web.pages.dev/assets/icon-192.png" alt="" width="36" height="36"><div>Jornada <span>Neta</span></div></div>
     <nav class="lang" aria-label="Idioma / Language / Idioma">
       <button type="button" data-set="es" aria-pressed="true">ES</button>
       <button type="button" data-set="en" aria-pressed="false">EN</button>
@@ -43,19 +46,19 @@
   <!-- ===================== ESPAÑOL ===================== -->
   <article data-lang="es" lang="es" data-title="Términos de Servicio — Jornada Neta">
     <h1>Términos de Servicio</h1>
-    <p class="meta">Jornada Neta (Android, <code>com.jornadaneta.app</code>) · Última actualización: 25 de diciembre de 2026</p>
+    <p class="meta">Jornada Neta (Android, <code>com.jornadaneta.app</code>) · Última actualización: diciembre de 2026</p>
     <p class="meta">Desarrollador: El señor es mi pastor Studio · Contacto: <a href="mailto:appsoporte177@gmail.com">appsoporte177@gmail.com</a></p>
 
     <h2>1. Aceptación</h2>
-    <p>Al instalar o usar Jornada Neta aceptas estos términos y la <a href="privacy.html?lang=es">Política de Privacidad</a>. Si no estás de acuerdo, no uses la app.</p>
+    <p>Al instalar o usar Jornada Neta aceptas estos términos y la <a href="https://kbl-os.github.io/microapps-docs/jornadaneta/privacy.html?lang=es">Política de Privacidad</a>. Si no estás de acuerdo, no uses la app.</p>
 
     <h2>2. Qué es la app</h2>
-    <p>Jornada Neta es una herramienta para conductores que registra jornadas de trabajo y estima la ganancia neta diaria, semanal y mensual, el costo por kilómetro y los controles de mantenimiento del vehículo. Funciona sin cuenta y guarda todo en tu dispositivo. Jornada Neta es independiente: no está afiliada, patrocinada ni avalada por Uber, DiDi, Cabify, inDrive ni ninguna otra plataforma; sus nombres se usan solo para que identifiques de dónde vienen tus ingresos. La única fuente oficial de la app es Google Play.</p>
+    <p>Jornada Neta es una herramienta para conductores de apps, taxi y transporte de carga o pasajeros. Registra jornadas y viajes de varios días y estima la ganancia neta diaria, semanal y mensual, el costo real por kilómetro, los controles de mantenimiento del vehículo y la liquidación de flota. Funciona sin cuenta y guarda todo en tu dispositivo. Jornada Neta es independiente: no está afiliada, patrocinada ni avalada por Uber, DiDi, Cabify, inDrive ni ninguna otra plataforma; sus nombres se usan solo para que identifiques de dónde vienen tus ingresos. La única fuente oficial de la app es Google Play.</p>
 
     <h2>3. Naturaleza de los cálculos</h2>
     <ul>
-      <li>Los resultados son <strong>estimaciones orientativas</strong> basadas en los datos que tú cargas.</li>
-      <li><strong>No son asesoramiento fiscal, contable, financiero ni legal</strong>, ni reemplazan a un profesional.</li>
+      <li>Los cálculos de <strong>ganancia neta, costo real por km, desgaste y liquidación de flota</strong> son <strong>herramientas de referencia orientativas</strong>, basadas en los datos que tú cargas.</li>
+      <li><strong>No son asesoramiento contable, fiscal, financiero ni legal</strong>, ni reemplazan a un profesional. La liquidación de flota no es un recibo ni un comprobante fiscal: el dueño y el conductor deben verificar los montos antes de pagar o cobrar.</li>
       <li>Los avisos de mantenimiento son recordatorios: no reemplazan el manual del vehículo ni la revisión de un mecánico.</li>
       <li>La alerta de pérdida y los costos que traes de Tankio son estimaciones con tus propios datos; no son una tarifa oficial ni un consejo financiero.</li>
     </ul>
@@ -67,8 +70,9 @@
     <p>Tus datos se guardan en tu dispositivo y <strong>tú eres responsable de exportar respaldos</strong>. Si desinstalas la app, borras los datos o pierdes el dispositivo sin respaldo, es posible que la información no se pueda recuperar. Puedes borrar todo en cualquier momento desde el menú de la app. Si tienes activada la copia de seguridad automática de Android, el sistema operativo puede guardar una copia cifrada en tu cuenta de Google.</p>
     <p>Si usas la invitación de chofer, el conductor decide qué jornadas envía y el dueño que las recibe es responsable de usarlas solo para la liquidación y de informar a sus conductores qué datos recibe.</p>
 
-    <h2>6. Compras dentro de la app</h2>
+    <h2>6. Planes y compras dentro de la app</h2>
     <ul>
+      <li>La app tiene tres planes: <strong>Gratis</strong> (jornadas ilimitadas, resumen del día, historial de 7 días y un vehículo), <strong>VIP</strong> (resumen semanal y mensual, historial completo, informes y hasta 3 vehículos) y <strong>Pro</strong> (todo lo de VIP, vehículos sin límite, conductores, liquidación de flota y simulador). La lista completa y actualizada está en la app, en Planes.</li>
       <li>Las funciones de pago se compran <strong>exclusivamente a través de Google Play</strong>, al precio que Google Play muestre al momento de la compra.</li>
       <li>Los planes VIP y Pro son <strong>suscripciones trimestrales que se renuevan automáticamente cada 3 meses</strong> hasta que las canceles. Puedes cancelarlas en cualquier momento desde Google Play (o desde la app, en Planes → Cancelar o cambiar suscripción); conservas el acceso hasta el final del período ya pagado.</li>
       <li>Los cobros, reembolsos y la restauración de compras se rigen por las políticas de Google Play. Puedes restaurar tu compra desde la app con la misma cuenta de Google.</li>
@@ -99,19 +103,19 @@
   <!-- ===================== ENGLISH ===================== -->
   <article data-lang="en" lang="en" data-title="Terms of Service — Jornada Neta" hidden>
     <h1>Terms of Service</h1>
-    <p class="meta">Jornada Neta (Android, <code>com.jornadaneta.app</code>) · Last updated: December 25, 2026</p>
+    <p class="meta">Jornada Neta (Android, <code>com.jornadaneta.app</code>) · Last updated: December 2026</p>
     <p class="meta">Developer: El señor es mi pastor Studio · Contact: <a href="mailto:appsoporte177@gmail.com">appsoporte177@gmail.com</a></p>
 
     <h2>1. Acceptance</h2>
-    <p>By installing or using Jornada Neta you accept these terms and the <a href="privacy.html?lang=en">Privacy Policy</a>. If you do not agree, do not use the app.</p>
+    <p>By installing or using Jornada Neta you accept these terms and the <a href="https://kbl-os.github.io/microapps-docs/jornadaneta/privacy.html?lang=en">Privacy Policy</a>. If you do not agree, do not use the app.</p>
 
     <h2>2. What the app is</h2>
-    <p>Jornada Neta is a tool for drivers that records work days and estimates daily, weekly and monthly net earnings, cost per kilometer and vehicle maintenance checks. It works without an account and keeps everything on your device. Jornada Neta is independent: it is not affiliated with, sponsored or endorsed by Uber, DiDi, Cabify, inDrive or any other platform; their names are used only so you can tell where your income comes from. The only official source of the app is Google Play.</p>
+    <p>Jornada Neta is a tool for ride-hailing, taxi, freight and passenger transport drivers. It records work days and multi-day trips and estimates daily, weekly and monthly net earnings, real cost per kilometer, vehicle maintenance checks and fleet settlements. It works without an account and keeps everything on your device. Jornada Neta is independent: it is not affiliated with, sponsored or endorsed by Uber, DiDi, Cabify, inDrive or any other platform; their names are used only so you can tell where your income comes from. The only official source of the app is Google Play.</p>
 
     <h2>3. Nature of the calculations</h2>
     <ul>
-      <li>Results are <strong>estimates for guidance only</strong>, based on the data you enter.</li>
-      <li>They are <strong>not tax, accounting, financial or legal advice</strong> and do not replace a professional.</li>
+      <li>The <strong>net earnings, real cost per km, wear and fleet settlement</strong> calculations are <strong>reference tools for guidance only</strong>, based on the data you enter.</li>
+      <li>They are <strong>not accounting, tax, financial or legal advice</strong> and do not replace a professional. A fleet settlement is not a receipt or a tax document: the owner and the driver must check the amounts before paying or collecting.</li>
       <li>Maintenance alerts are reminders: they do not replace your vehicle's manual or a mechanic's inspection.</li>
       <li>The loss alert and the costs you bring from Tankio are estimates based on your own data; they are not an official fare or financial advice.</li>
     </ul>
@@ -123,8 +127,9 @@
     <p>Your data is stored on your device and <strong>you are responsible for exporting backups</strong>. If you uninstall the app, delete the data or lose the device without a backup, it may not be possible to recover the information. You can delete everything at any time from the app menu. If you have Android's automatic backup enabled, the operating system may store an encrypted copy in your Google account.</p>
     <p>If you use the driver invitation, the driver decides which shifts to send, and the owner who receives them is responsible for using them only for settlement and for telling their drivers what data they receive.</p>
 
-    <h2>6. In-app purchases</h2>
+    <h2>6. Plans and in-app purchases</h2>
     <ul>
+      <li>The app has three plans: <strong>Free</strong> (unlimited work days, daily summary, 7-day history and one vehicle), <strong>VIP</strong> (weekly and monthly summary, full history, reports and up to 3 vehicles) and <strong>Pro</strong> (everything in VIP, unlimited vehicles, drivers, fleet settlement and simulator). The full, current list is in the app, under Plans.</li>
       <li>Paid features are purchased <strong>exclusively through Google Play</strong>, at the price Google Play shows at the time of purchase.</li>
       <li>The VIP and Pro plans are <strong>quarterly subscriptions that renew automatically every 3 months</strong> until you cancel them. You can cancel anytime in Google Play (or in the app, under Plans → Cancel or change subscription); you keep access until the end of the period already paid.</li>
       <li>Charges, refunds and purchase restoration are governed by Google Play's policies. You can restore your purchase from the app using the same Google account.</li>
@@ -155,19 +160,19 @@
   <!-- ===================== PORTUGUÊS ===================== -->
   <article data-lang="pt" lang="pt-BR" data-title="Termos de Serviço — Jornada Neta" hidden>
     <h1>Termos de Serviço</h1>
-    <p class="meta">Jornada Neta (Android, <code>com.jornadaneta.app</code>) · Última atualização: 25 de dezembro de 2026</p>
+    <p class="meta">Jornada Neta (Android, <code>com.jornadaneta.app</code>) · Última atualização: dezembro de 2026</p>
     <p class="meta">Desenvolvedor: El señor es mi pastor Studio · Contato: <a href="mailto:appsoporte177@gmail.com">appsoporte177@gmail.com</a></p>
 
     <h2>1. Aceitação</h2>
-    <p>Ao instalar ou usar o Jornada Neta você aceita estes termos e a <a href="privacy.html?lang=pt">Política de Privacidade</a>. Se não concordar, não use o app.</p>
+    <p>Ao instalar ou usar o Jornada Neta você aceita estes termos e a <a href="https://kbl-os.github.io/microapps-docs/jornadaneta/privacy.html?lang=pt">Política de Privacidade</a>. Se não concordar, não use o app.</p>
 
     <h2>2. O que é o app</h2>
-    <p>O Jornada Neta é uma ferramenta para motoristas que registra jornadas de trabalho e estima o ganho líquido diário, semanal e mensal, o custo por quilômetro e as manutenções do veículo. Funciona sem conta e guarda tudo no seu aparelho. O Jornada Neta é independente: não é afiliado, patrocinado nem endossado por Uber, 99, DiDi, Cabify, inDrive ou qualquer outra plataforma; os nomes são usados só para você identificar de onde vem sua renda. A única fonte oficial do app é o Google Play.</p>
+    <p>O Jornada Neta é uma ferramenta para motoristas de aplicativo, táxi e transporte de carga ou passageiros. Registra jornadas e viagens de vários dias e estima o ganho líquido diário, semanal e mensal, o custo real por quilômetro, as manutenções do veículo e o acerto de frota. Funciona sem conta e guarda tudo no seu aparelho. O Jornada Neta é independente: não é afiliado, patrocinado nem endossado por Uber, 99, DiDi, Cabify, inDrive ou qualquer outra plataforma; os nomes são usados só para você identificar de onde vem sua renda. A única fonte oficial do app é o Google Play.</p>
 
     <h2>3. Natureza dos cálculos</h2>
     <ul>
-      <li>Os resultados são <strong>estimativas apenas orientativas</strong>, baseadas nos dados que você informa.</li>
-      <li><strong>Não são assessoria fiscal, contábil, financeira nem jurídica</strong> e não substituem um profissional.</li>
+      <li>Os cálculos de <strong>ganho líquido, custo real por km, desgaste e acerto de frota</strong> são <strong>ferramentas de referência apenas orientativas</strong>, baseadas nos dados que você informa.</li>
+      <li><strong>Não são assessoria contábil, fiscal, financeira nem jurídica</strong> e não substituem um profissional. O acerto de frota não é um recibo nem um documento fiscal: o dono e o motorista devem conferir os valores antes de pagar ou receber.</li>
       <li>Os avisos de manutenção são lembretes: não substituem o manual do veículo nem a revisão de um mecânico.</li>
       <li>O alerta de perda e os custos trazidos do Tankio são estimativas com os seus próprios dados; não são uma tarifa oficial nem um conselho financeiro.</li>
     </ul>
@@ -179,8 +184,9 @@
     <p>Seus dados ficam salvos no seu aparelho e <strong>você é responsável por exportar backups</strong>. Se desinstalar o app, apagar os dados ou perder o aparelho sem backup, talvez não seja possível recuperar as informações. Você pode apagar tudo a qualquer momento pelo menu do app. Se você tiver o backup automático do Android ativado, o sistema operacional poderá salvar uma cópia criptografada na sua conta do Google.</p>
     <p>Se você usar o convite de motorista, o motorista decide quais jornadas envia, e o dono que as recebe é responsável por usá-las só para a prestação de contas e por informar aos motoristas quais dados recebe.</p>
 
-    <h2>6. Compras no app</h2>
+    <h2>6. Planos e compras no app</h2>
     <ul>
+      <li>O app tem três planos: <strong>Grátis</strong> (jornadas ilimitadas, resumo do dia, histórico de 7 dias e um veículo), <strong>VIP</strong> (resumo semanal e mensal, histórico completo, relatórios e até 3 veículos) e <strong>Pro</strong> (tudo do VIP, veículos sem limite, motoristas, acerto de frota e simulador). A lista completa e atualizada está no app, em Planos.</li>
       <li>As funções pagas são compradas <strong>exclusivamente pelo Google Play</strong>, pelo preço que o Google Play mostrar no momento da compra.</li>
       <li>Os planos VIP e Pro são <strong>assinaturas trimestrais que se renovam automaticamente a cada 3 meses</strong> até você cancelá-las. Você pode cancelar a qualquer momento no Google Play (ou no app, em Planos → Cancelar ou alterar assinatura); o acesso continua até o fim do período já pago.</li>
       <li>Cobranças, reembolsos e restauração de compras são regidos pelas políticas do Google Play. Você pode restaurar sua compra pelo app usando a mesma conta Google.</li>
