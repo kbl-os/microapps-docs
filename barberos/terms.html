@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090B">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>BarberOS · Términos de Servicio / Terms of Service / Termos de Serviço</title>
@@ -10,26 +11,31 @@
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #0B0E11; color: #F4F4F5; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .stripe { height: 3px; background: linear-gradient(90deg, #D62828 0 33%, #F4F4F5 33% 66%, #2563EB 66%); }
-  header { position: sticky; top: 0; z-index: 1; background: rgba(11,14,17,.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.1); }
+  body { margin: 0; background: #09090B; color: #F4F4F5; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .stripe { height: 3px; overflow: hidden; background: repeating-linear-gradient(-45deg, #D62828 0 5px, #F4F4F5 5px 10px, #2563EB 10px 15px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .stripe::after { content: ""; display: block; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-100%); animation: stripe-shimmer 8s ease-in-out infinite; }
+    nav button:active { transform: scale(.98); }
+  }
+  @keyframes stripe-shimmer { 20%, 100% { transform: translateX(334%); } }
+  header { position: sticky; top: 0; z-index: 1; background: rgba(9,9,11,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #27272A; }
   .bar { max-width: 760px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
   .brand { font-weight: 700; letter-spacing: .02em; }
   nav { display: flex; gap: 6px; }
-  nav button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #A1A1AA; font: inherit; font-size: 14px; cursor: pointer; }
-  nav button[aria-pressed="true"] { background: rgba(37,99,235,.18); border-color: rgba(37,99,235,.45); color: #93C5FD; font-weight: 600; }
+  nav button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #27272A; background: #121215; color: #A1A1AA; font: inherit; font-size: 14px; cursor: pointer; transition: transform .15s ease-out; }
+  nav button[aria-pressed="true"] { background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.50); color: #60A5FA; font-weight: 600; }
   main { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
   .updated { color: #A1A1AA; font-size: .9rem; margin: 0 0 24px; }
-  .intro { background: linear-gradient(180deg, rgba(37,99,235,.18), #14181F 60%); border: 1px solid rgba(37,99,235,.3); border-radius: 16px; padding: 18px 20px; }
-  section { background: #14181F; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
+  .intro { background: #121215; border: 1px solid #27272A; border-radius: 16px; padding: 18px 20px; }
+  section { background: #121215; border: 1px solid #27272A; border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
   h2 { font-size: 1.1rem; margin: 0 0 8px; }
-  p, ul { margin: 0 0 10px; color: #D4D4D8; }
+  p, ul { margin: 0 0 10px; color: #A1A1AA; }
   p:last-child, ul:last-child { margin-bottom: 0; }
   ul { padding-left: 1.2rem; }
   li { margin-bottom: 6px; }
   strong { color: #F4F4F5; }
-  a { color: #93C5FD; }
+  a { color: #60A5FA; }
   footer { color: #A1A1AA; font-size: .85rem; text-align: center; margin-top: 28px; }
 </style>
 </head>
@@ -53,7 +59,7 @@
   <p class="updated">Última actualización: diciembre de 2026</p>
   <div class="intro">
     <p>Estos términos regulan el uso de BarberOS, una app para dueños de barberías que permite gestionar agenda, clientes sin turno, equipo, caja y promociones. Al instalar o usar la app, aceptas estos términos.</p>
-    <p><strong>En resumen:</strong> tus datos se guardan solo en tu dispositivo y eres responsable de hacer copias de seguridad. Tienes 7 días de prueba gratuita; después puedes contratar el Pase VIP a través de Google Play.</p>
+    <p><strong>En resumen:</strong> tus datos se guardan solo en tu dispositivo, salvo que actives la copia automática en tu propio Google Drive, y eres responsable de hacer copias de seguridad. Tienes 7 días de prueba gratuita; después puedes contratar el Pase VIP a través de Google Play.</p>
   </div>
 
   <section>
@@ -67,16 +73,17 @@
 
   <section>
     <h2>2. Almacenamiento local y copias de seguridad</h2>
-    <p>Toda tu información se guarda únicamente en la memoria interna de tu dispositivo. No tenemos servidores que guarden una copia de tus datos.</p>
-    <p><strong>Es tu responsabilidad crear copias de seguridad periódicas</strong> desde Ajustes y guardarlas en un lugar seguro (por ejemplo, tu correo o almacenamiento en la nube). Sin una copia de seguridad, los datos no se pueden recuperar si el dispositivo se pierde, se daña, se restablece o si desinstalas la app.</p>
+    <p>Toda tu información se guarda en la memoria interna de tu dispositivo. La única excepción es la copia automática opcional en tu propio Google Drive, que solo se activa si tú la enciendes. No tenemos servidores que guarden una copia de tus datos.</p>
+    <p><strong>Copia automática en Google Drive (opcional):</strong> si la activas en Ajustes, la app sube una copia de seguridad directamente de tu teléfono a tu cuenta de Google Drive, donde quedan la última copia y la anterior. Nosotros no tenemos acceso a ella. Puedes apagarla cuando quieras en Ajustes. El uso de Google Drive está sujeto a las condiciones de Google y al espacio disponible en tu cuenta. Más detalles en nuestra <a href="privacy.html">Política de Privacidad</a>.</p>
+    <p><strong>Es tu responsabilidad crear copias de seguridad periódicas</strong> desde Ajustes y guardarlas en un lugar seguro (por ejemplo, tu correo o almacenamiento en la nube), o activar la copia en Google Drive y comprobar que se realice. Sin una copia de seguridad, los datos no se pueden recuperar si el dispositivo se pierde, se daña, se restablece o si desinstalas la app.</p>
   </section>
 
   <section>
     <h2>3. Prueba gratuita y Pase VIP</h2>
     <ul>
       <li><strong>Prueba gratuita:</strong> 7 días con todas las funciones activas, sin necesidad de pago.</li>
-      <li><strong>Pase VIP:</strong> plan trimestral de <strong>USD 30 cada 3 meses</strong> (o su equivalente en moneda local según Google Play). El cobro, la renovación y la gestión de la suscripción los realiza <strong>Google Play</strong>.</li>
-      <li><strong>Al terminar la prueba o el Pase VIP:</strong> nunca borramos tus datos. La app pasa a modo de solo lectura y siempre podrás crear una copia de seguridad de tu información.</li>
+      <li><strong>Pase VIP:</strong> plan trimestral de <strong>USD 30 cada 3 meses</strong> (o su equivalente en moneda local según Google Play). Se renueva automáticamente cada 3 meses y puedes cancelarlo en cualquier momento desde Google Play. El cobro, la renovación y la gestión de la suscripción los realiza <strong>Google Play</strong>.</li>
+      <li><strong>Al terminar la prueba o el Pase VIP:</strong> nunca borramos tus datos. La app pasa al Modo Básico, con las funciones esenciales, y siempre podrás crear una copia de seguridad de tu información.</li>
     </ul>
   </section>
 
@@ -92,7 +99,7 @@
     <ul>
       <li>La pérdida de datos causada por fallas, pérdida, robo, restablecimiento o cambio del dispositivo, por desinstalar la app o por no contar con una copia de seguridad.</li>
       <li>Decisiones comerciales, cálculos de caja o comisiones basados en la información registrada; revisa siempre tus cifras.</li>
-      <li>El funcionamiento de servicios externos como WhatsApp, Google Play, Google Maps o redes sociales.</li>
+      <li>El funcionamiento de servicios externos como WhatsApp, Google Play, Google Drive, Google Maps o redes sociales.</li>
     </ul>
     <p>En cualquier caso, nuestra responsabilidad total se limita al monto que hayas pagado por el Pase VIP en los últimos 3 meses.</p>
   </section>
@@ -114,7 +121,7 @@
   <p class="updated">Last updated: December 2026</p>
   <div class="intro">
     <p>These terms govern the use of BarberOS, an app for barbershop owners to manage appointments, walk-ins, staff, cash and promotions. By installing or using the app, you accept these terms.</p>
-    <p><strong>In short:</strong> your data stays only on your device and you are responsible for making backups. You get a 14-day free trial; after that you can get the VIP Pass through Google Play.</p>
+    <p><strong>In short:</strong> your data stays only on your device, unless you turn on automatic backup to your own Google Drive, and you are responsible for making backups. You get a 7-day free trial; after that you can get the VIP Pass through Google Play.</p>
   </div>
 
   <section>
@@ -128,16 +135,17 @@
 
   <section>
     <h2>2. Local storage and backups</h2>
-    <p>All your information is stored only in your device's internal storage. We have no servers that keep a copy of your data.</p>
-    <p><strong>You are responsible for creating regular backups</strong> from Settings and keeping them in a safe place (for example, your email or cloud storage). Without a backup, data cannot be recovered if the device is lost, damaged or reset, or if you uninstall the app.</p>
+    <p>All your information is stored in your device's internal storage. The only exception is the optional automatic backup to your own Google Drive, which runs only if you turn it on. We have no servers that keep a copy of your data.</p>
+    <p><strong>Automatic backup to Google Drive (optional):</strong> if you turn it on in Settings, the app uploads a backup straight from your phone to your Google Drive account, which keeps the latest backup and the one before. We have no access to it. You can turn it off at any time in Settings. Use of Google Drive is subject to Google's terms and to the space available in your account. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
+    <p><strong>You are responsible for creating regular backups</strong> from Settings and keeping them in a safe place (for example, your email or cloud storage), or for turning on the Google Drive backup and checking that it runs. Without a backup, data cannot be recovered if the device is lost, damaged or reset, or if you uninstall the app.</p>
   </section>
 
   <section>
     <h2>3. Free trial and VIP Pass</h2>
     <ul>
       <li><strong>Free trial:</strong> 7 days with every feature enabled, no payment required.</li>
-      <li><strong>VIP Pass:</strong> quarterly plan of <strong>USD 30 every 3 months</strong> (or the local currency equivalent shown by Google Play). Billing, renewal and subscription management are handled by <strong>Google Play</strong>.</li>
-      <li><strong>When the trial or VIP Pass ends:</strong> we never delete your data. The app switches to read-only mode and you can always create a backup of your information.</li>
+      <li><strong>VIP Pass:</strong> quarterly plan of <strong>USD 30 every 3 months</strong> (or the local currency equivalent shown by Google Play). It renews automatically every 3 months and you can cancel at any time from Google Play. Billing, renewal and subscription management are handled by <strong>Google Play</strong>.</li>
+      <li><strong>When the trial or VIP Pass ends:</strong> we never delete your data. The app switches to Basic Mode, with the essential features, and you can always create a backup of your information.</li>
     </ul>
   </section>
 
@@ -153,7 +161,7 @@
     <ul>
       <li>Data loss caused by device failure, loss, theft, reset or replacement, by uninstalling the app or by not having a backup.</li>
       <li>Business decisions, cash or commission calculations based on the information entered; always review your figures.</li>
-      <li>The operation of external services such as WhatsApp, Google Play, Google Maps or social media.</li>
+      <li>The operation of external services such as WhatsApp, Google Play, Google Drive, Google Maps or social media.</li>
     </ul>
     <p>In any case, our total liability is limited to the amount you paid for the VIP Pass in the last 3 months.</p>
   </section>
@@ -175,7 +183,7 @@
   <p class="updated">Última atualização: dezembro de 2026</p>
   <div class="intro">
     <p>Estes termos regem o uso do BarberOS, um app para donos de barbearias gerenciarem agenda, clientes sem horário marcado, equipe, caixa e promoções. Ao instalar ou usar o app, você aceita estes termos.</p>
-    <p><strong>Em resumo:</strong> seus dados ficam apenas no seu dispositivo e você é responsável por fazer cópias de segurança. Você tem 7 dias de teste grátis; depois pode contratar o Passe VIP pelo Google Play.</p>
+    <p><strong>Em resumo:</strong> seus dados ficam apenas no seu dispositivo, a menos que você ative a cópia automática no seu próprio Google Drive, e você é responsável por fazer cópias de segurança. Você tem 7 dias de teste grátis; depois pode contratar o Passe VIP pelo Google Play.</p>
   </div>
 
   <section>
@@ -189,16 +197,17 @@
 
   <section>
     <h2>2. Armazenamento local e cópias de segurança</h2>
-    <p>Todas as suas informações ficam salvas somente na memória interna do seu dispositivo. Não temos servidores que guardem uma cópia dos seus dados.</p>
-    <p><strong>É sua responsabilidade criar cópias de segurança regularmente</strong> em Ajustes e guardá-las em um lugar seguro (por exemplo, seu e-mail ou armazenamento na nuvem). Sem uma cópia de segurança, os dados não podem ser recuperados se o dispositivo for perdido, danificado ou restaurado, ou se você desinstalar o app.</p>
+    <p>Todas as suas informações ficam salvas na memória interna do seu dispositivo. A única exceção é a cópia automática opcional no seu próprio Google Drive, que só funciona se você ativar. Não temos servidores que guardem uma cópia dos seus dados.</p>
+    <p><strong>Cópia automática no Google Drive (opcional):</strong> se você ativar em Ajustes, o app envia uma cópia de segurança diretamente do seu celular para a sua conta do Google Drive, onde ficam a última cópia e a anterior. Nós não temos acesso a ela. Você pode desativar quando quiser em Ajustes. O uso do Google Drive está sujeito aos termos do Google e ao espaço disponível na sua conta. Mais detalhes na nossa <a href="privacy.html">Política de Privacidade</a>.</p>
+    <p><strong>É sua responsabilidade criar cópias de segurança regularmente</strong> em Ajustes e guardá-las em um lugar seguro (por exemplo, seu e-mail ou armazenamento na nuvem), ou ativar a cópia no Google Drive e verificar se ela é feita. Sem uma cópia de segurança, os dados não podem ser recuperados se o dispositivo for perdido, danificado ou restaurado, ou se você desinstalar o app.</p>
   </section>
 
   <section>
     <h2>3. Teste grátis e Passe VIP</h2>
     <ul>
       <li><strong>Teste grátis:</strong> 7 dias com todas as funções ativas, sem necessidade de pagamento.</li>
-      <li><strong>Passe VIP:</strong> plano trimestral de <strong>USD 30 a cada 3 meses</strong> (ou o equivalente em moeda local exibido pelo Google Play). A cobrança, a renovação e a gestão da assinatura são feitas pelo <strong>Google Play</strong>.</li>
-      <li><strong>Ao terminar o teste ou o Passe VIP:</strong> nunca apagamos seus dados. O app passa para o modo somente leitura e você sempre poderá criar uma cópia de segurança das suas informações.</li>
+      <li><strong>Passe VIP:</strong> plano trimestral de <strong>USD 30 a cada 3 meses</strong> (ou o equivalente em moeda local exibido pelo Google Play). Ele é renovado automaticamente a cada 3 meses e você pode cancelar a qualquer momento pelo Google Play. A cobrança, a renovação e a gestão da assinatura são feitas pelo <strong>Google Play</strong>.</li>
+      <li><strong>Ao terminar o teste ou o Passe VIP:</strong> nunca apagamos seus dados. O app passa para o Modo Básico, com as funções essenciais, e você sempre poderá criar uma cópia de segurança das suas informações.</li>
     </ul>
   </section>
 
@@ -214,7 +223,7 @@
     <ul>
       <li>Perda de dados causada por falha, perda, roubo, restauração ou troca do dispositivo, pela desinstalação do app ou pela falta de uma cópia de segurança.</li>
       <li>Decisões comerciais, cálculos de caixa ou comissões baseados nas informações registradas; sempre confira seus números.</li>
-      <li>O funcionamento de serviços externos como WhatsApp, Google Play, Google Maps ou redes sociais.</li>
+      <li>O funcionamento de serviços externos como WhatsApp, Google Play, Google Drive, Google Maps ou redes sociais.</li>
     </ul>
     <p>Em qualquer caso, nossa responsabilidade total se limita ao valor que você pagou pelo Passe VIP nos últimos 3 meses.</p>
   </section>

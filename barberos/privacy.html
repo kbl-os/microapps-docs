@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090B">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>BarberOS · Política de Privacidad / Privacy Policy / Política de Privacidade</title>
@@ -10,26 +11,31 @@
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #0B0E11; color: #F4F4F5; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .stripe { height: 3px; background: linear-gradient(90deg, #D62828 0 33%, #F4F4F5 33% 66%, #2563EB 66%); }
-  header { position: sticky; top: 0; z-index: 1; background: rgba(11,14,17,.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.1); }
+  body { margin: 0; background: #09090B; color: #F4F4F5; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .stripe { height: 3px; overflow: hidden; background: repeating-linear-gradient(-45deg, #D62828 0 5px, #F4F4F5 5px 10px, #2563EB 10px 15px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .stripe::after { content: ""; display: block; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-100%); animation: stripe-shimmer 8s ease-in-out infinite; }
+    nav button:active { transform: scale(.98); }
+  }
+  @keyframes stripe-shimmer { 20%, 100% { transform: translateX(334%); } }
+  header { position: sticky; top: 0; z-index: 1; background: rgba(9,9,11,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #27272A; }
   .bar { max-width: 760px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
   .brand { font-weight: 700; letter-spacing: .02em; }
   nav { display: flex; gap: 6px; }
-  nav button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #A1A1AA; font: inherit; font-size: 14px; cursor: pointer; }
-  nav button[aria-pressed="true"] { background: rgba(37,99,235,.18); border-color: rgba(37,99,235,.45); color: #93C5FD; font-weight: 600; }
+  nav button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #27272A; background: #121215; color: #A1A1AA; font: inherit; font-size: 14px; cursor: pointer; transition: transform .15s ease-out; }
+  nav button[aria-pressed="true"] { background: rgba(59,130,246,.14); border-color: rgba(59,130,246,.50); color: #60A5FA; font-weight: 600; }
   main { max-width: 760px; margin: 0 auto; padding: 28px 20px 56px; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
   .updated { color: #A1A1AA; font-size: .9rem; margin: 0 0 24px; }
-  .intro { background: linear-gradient(180deg, rgba(37,99,235,.18), #14181F 60%); border: 1px solid rgba(37,99,235,.3); border-radius: 16px; padding: 18px 20px; }
-  section { background: #14181F; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
+  .intro { background: #121215; border: 1px solid #27272A; border-radius: 16px; padding: 18px 20px; }
+  section { background: #121215; border: 1px solid #27272A; border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
   h2 { font-size: 1.1rem; margin: 0 0 8px; }
-  p, ul { margin: 0 0 10px; color: #D4D4D8; }
+  p, ul { margin: 0 0 10px; color: #A1A1AA; }
   p:last-child, ul:last-child { margin-bottom: 0; }
   ul { padding-left: 1.2rem; }
   li { margin-bottom: 6px; }
   strong { color: #F4F4F5; }
-  a { color: #93C5FD; }
+  a { color: #60A5FA; }
   footer { color: #A1A1AA; font-size: .85rem; text-align: center; margin-top: 28px; }
 </style>
 </head>
@@ -53,12 +59,12 @@
   <p class="updated">Última actualización: diciembre de 2026</p>
   <div class="intro">
     <p>BarberOS es una app para dueños de barberías que permite gestionar agenda, clientes sin turno, equipo, caja y promociones. Esta política explica qué datos usa la app, dónde se guardan y qué control tienes sobre ellos.</p>
-    <p><strong>En resumen:</strong> tus datos se guardan solo en tu dispositivo. No tenemos servidores propios que reciban tu información, no usamos analítica ni publicidad y no vendemos ni compartimos datos con terceros.</p>
+    <p><strong>En resumen:</strong> tus datos se guardan solo en tu dispositivo, salvo que actives la copia automática en tu propio Google Drive. No tenemos servidores propios que reciban tu información, no usamos analítica ni publicidad y no vendemos ni compartimos datos con terceros.</p>
   </div>
 
   <section>
     <h2>1. Almacenamiento 100 % local</h2>
-    <p>Toda la información que registras (clientes, turnos, clientes sin turno, caja, equipo, servicios, promociones y cupones) se guarda únicamente en la memoria interna de tu dispositivo. La app funciona sin conexión a Internet para la operación diaria.</p>
+    <p>Toda la información que registras (clientes, turnos, clientes sin turno, caja, equipo, servicios, promociones y cupones) se guarda en la memoria interna de tu dispositivo. La única excepción es la copia automática opcional en tu propio Google Drive, que solo se activa si tú la enciendes (ver sección 4). La app funciona sin conexión a Internet para la operación diaria.</p>
     <p>No recopilamos, transmitimos ni almacenamos tus datos en servidores propios. La app no incluye herramientas de analítica, rastreo, publicidad ni perfiles de usuario.</p>
   </section>
 
@@ -66,7 +72,7 @@
     <h2>2. Permisos del dispositivo</h2>
     <p>BarberOS solo solicita permisos cuando usas la función que los necesita. Puedes negarlos o retirarlos en cualquier momento desde los ajustes de tu teléfono.</p>
     <ul>
-      <li><strong>Contactos:</strong> se usa solo cuando eliges importar clientes desde la agenda de tu teléfono. Únicamente se copian a la app los contactos que seleccionas; no se envían a ningún lugar.</li>
+      <li><strong>Contactos:</strong> se usa solo cuando eliges importar clientes desde la agenda de tu teléfono. Únicamente se copian a la app los contactos que seleccionas; no se envían a ningún lugar. Android agrupa la lectura y la escritura de contactos en una misma solicitud, por eso la app declara ambos permisos, pero solo los lee: nunca crea, modifica ni borra contactos de tu teléfono.</li>
       <li><strong>Cámara:</strong> se usa solo para escanear códigos QR de cupones y tarjetas de fidelidad. Las imágenes se procesan en el momento y no se guardan ni se envían.</li>
       <li><strong>Notificaciones:</strong> recordatorios locales (por ejemplo, resumen de la mañana o cierre de caja) generados por la propia app en tu dispositivo, sin servidores de envío.</li>
       <li><strong>Biometría (huella o rostro):</strong> el bloqueo opcional de la app usa el sistema de seguridad de Android. La verificación la realiza el sistema operativo; BarberOS nunca accede ni guarda tus datos biométricos.</li>
@@ -82,10 +88,11 @@
     <h2>4. Enlaces y acciones externas</h2>
     <p>Algunas funciones abren otras apps o servicios, siempre por decisión tuya:</p>
     <ul>
-      <li>Enviar mensajes, cupones o turneros por <strong>WhatsApp</strong> u otras apps mediante el menú de compartir.</li>
+      <li>Enviar mensajes o cupones por <strong>WhatsApp</strong> u otras apps mediante el menú de compartir.</li>
       <li>Abrir ubicaciones en <strong>Google Maps</strong> o perfiles en <strong>redes sociales</strong>.</li>
       <li>Exportar <strong>PDF</strong>, imágenes o <strong>copias de seguridad</strong> al destino que elijas.</li>
     </ul>
+    <p><strong>Copia automática en Google Drive (opcional):</strong> si la activas en Ajustes, la app sube una copia de seguridad de tus datos (clientes, teléfonos, turnos, caja, equipo y promociones) a <strong>tu propia cuenta de Google Drive</strong>, cifrada durante el envío. Solo pide el permiso de Google para los archivos que crea la app (<em>drive.file</em>): no puede ver ni modificar tus otros archivos. En tu Drive quedan dos archivos, la última copia y la anterior. La copia va directo de tu teléfono a tu Drive, sin pasar por servidores nuestros, y nosotros no tenemos acceso a ella. Puedes apagarla cuando quieras en Ajustes, borrar los archivos desde tu Drive y quitar el permiso en la configuración de tu cuenta de Google.</p>
     <p>Una vez que la información sale de BarberOS, queda sujeta a las políticas de privacidad del servicio que elegiste.</p>
   </section>
 
@@ -121,12 +128,12 @@
   <p class="updated">Last updated: December 2026</p>
   <div class="intro">
     <p>BarberOS is an app for barbershop owners to manage appointments, walk-ins, staff, cash and promotions. This policy explains what data the app uses, where it is stored and the control you have over it.</p>
-    <p><strong>In short:</strong> your data stays only on your device. We have no servers of our own that receive your information, we use no analytics or advertising, and we never sell or share data with third parties.</p>
+    <p><strong>In short:</strong> your data stays only on your device, unless you turn on automatic backup to your own Google Drive. We have no servers of our own that receive your information, we use no analytics or advertising, and we never sell or share data with third parties.</p>
   </div>
 
   <section>
     <h2>1. 100% local storage</h2>
-    <p>All the information you enter (clients, appointments, walk-ins, cash, staff, services, promotions and coupons) is stored only in your device's internal storage. The app works without an Internet connection for daily operation.</p>
+    <p>All the information you enter (clients, appointments, walk-ins, cash, staff, services, promotions and coupons) is stored in your device's internal storage. The only exception is the optional automatic backup to your own Google Drive, which runs only if you turn it on (see section 4). The app works without an Internet connection for daily operation.</p>
     <p>We do not collect, transmit or store your data on our own servers. The app includes no analytics, tracking, advertising or user profiling tools.</p>
   </section>
 
@@ -134,7 +141,7 @@
     <h2>2. Device permissions</h2>
     <p>BarberOS only asks for permissions when you use the feature that needs them. You can deny or revoke them at any time in your phone settings.</p>
     <ul>
-      <li><strong>Contacts:</strong> used only when you choose to import clients from your phone's contacts. Only the contacts you select are copied into the app; they are not sent anywhere.</li>
+      <li><strong>Contacts:</strong> used only when you choose to import clients from your phone's contacts. Only the contacts you select are copied into the app; they are not sent anywhere. Android groups reading and writing contacts into a single request, so the app declares both permissions, but it only reads them: it never creates, changes or deletes contacts on your phone.</li>
       <li><strong>Camera:</strong> used only to scan QR codes on coupons and loyalty cards. Images are processed on the spot and are never saved or sent.</li>
       <li><strong>Notifications:</strong> local reminders (for example, the morning summary or end-of-day cash close) created by the app on your device, with no sending servers.</li>
       <li><strong>Biometrics (fingerprint or face):</strong> the optional app lock uses Android's security system. Verification is performed by the operating system; BarberOS never accesses or stores your biometric data.</li>
@@ -150,10 +157,11 @@
     <h2>4. External links and actions</h2>
     <p>Some features open other apps or services, always at your request:</p>
     <ul>
-      <li>Sending messages, coupons or weekly schedules via <strong>WhatsApp</strong> or other apps through the share menu.</li>
+      <li>Sending messages or coupons via <strong>WhatsApp</strong> or other apps through the share menu.</li>
       <li>Opening locations in <strong>Google Maps</strong> or profiles on <strong>social media</strong>.</li>
       <li>Exporting <strong>PDFs</strong>, images or <strong>backups</strong> to the destination you choose.</li>
     </ul>
+    <p><strong>Automatic backup to Google Drive (optional):</strong> if you turn it on in Settings, the app uploads a backup of your data (clients, phone numbers, bookings, cash records, team and promotions) to <strong>your own Google Drive account</strong>, encrypted in transit. It only asks Google for access to the files the app creates (<em>drive.file</em>): it cannot see or change your other files. Your Drive keeps two files, the latest backup and the one before. The backup goes straight from your phone to your Drive, without passing through our servers, and we have no access to it. You can turn it off at any time in Settings, delete the files from your Drive and remove the permission in your Google account settings.</p>
     <p>Once information leaves BarberOS, it is subject to the privacy policy of the service you chose.</p>
   </section>
 
@@ -189,12 +197,12 @@
   <p class="updated">Última atualização: dezembro de 2026</p>
   <div class="intro">
     <p>BarberOS é um app para donos de barbearias gerenciarem agenda, clientes sem horário marcado, equipe, caixa e promoções. Esta política explica quais dados o app usa, onde eles ficam salvos e o controle que você tem sobre eles.</p>
-    <p><strong>Em resumo:</strong> seus dados ficam apenas no seu dispositivo. Não temos servidores próprios que recebam suas informações, não usamos análise de uso nem publicidade e nunca vendemos ou compartilhamos dados com terceiros.</p>
+    <p><strong>Em resumo:</strong> seus dados ficam apenas no seu dispositivo, a menos que você ative a cópia automática no seu próprio Google Drive. Não temos servidores próprios que recebam suas informações, não usamos análise de uso nem publicidade e nunca vendemos ou compartilhamos dados com terceiros.</p>
   </div>
 
   <section>
     <h2>1. Armazenamento 100% local</h2>
-    <p>Todas as informações que você registra (clientes, horários, clientes sem horário marcado, caixa, equipe, serviços, promoções e cupons) ficam salvas somente na memória interna do seu dispositivo. O app funciona sem internet na operação do dia a dia.</p>
+    <p>Todas as informações que você registra (clientes, horários, clientes sem horário marcado, caixa, equipe, serviços, promoções e cupons) ficam salvas na memória interna do seu dispositivo. A única exceção é a cópia automática opcional no seu próprio Google Drive, que só funciona se você ativar (veja a seção 4). O app funciona sem internet na operação do dia a dia.</p>
     <p>Não coletamos, transmitimos nem armazenamos seus dados em servidores próprios. O app não inclui ferramentas de análise de uso, rastreamento, publicidade nem criação de perfis.</p>
   </section>
 
@@ -202,7 +210,7 @@
     <h2>2. Permissões do dispositivo</h2>
     <p>O BarberOS só pede permissões quando você usa a função que precisa delas. Você pode negá-las ou revogá-las a qualquer momento nas configurações do celular.</p>
     <ul>
-      <li><strong>Contatos:</strong> usado apenas quando você escolhe importar clientes da agenda do celular. Somente os contatos que você seleciona são copiados para o app; eles não são enviados a lugar nenhum.</li>
+      <li><strong>Contatos:</strong> usado apenas quando você escolhe importar clientes da agenda do celular. Somente os contatos que você seleciona são copiados para o app; eles não são enviados a lugar nenhum. O Android agrupa a leitura e a escrita de contatos em uma única solicitação, por isso o app declara as duas permissões, mas apenas lê: nunca cria, altera nem apaga contatos do seu celular.</li>
       <li><strong>Câmera:</strong> usada apenas para ler códigos QR de cupons e cartões de fidelidade. As imagens são processadas na hora e nunca são salvas nem enviadas.</li>
       <li><strong>Notificações:</strong> lembretes locais (por exemplo, resumo da manhã ou fechamento de caixa) gerados pelo próprio app no seu dispositivo, sem servidores de envio.</li>
       <li><strong>Biometria (digital ou rosto):</strong> o bloqueio opcional do app usa o sistema de segurança do Android. A verificação é feita pelo sistema operacional; o BarberOS nunca acessa nem armazena seus dados biométricos.</li>
@@ -218,10 +226,11 @@
     <h2>4. Links e ações externas</h2>
     <p>Algumas funções abrem outros apps ou serviços, sempre por decisão sua:</p>
     <ul>
-      <li>Enviar mensagens, cupons ou escalas semanais pelo <strong>WhatsApp</strong> ou outros apps pelo menu de compartilhar.</li>
+      <li>Enviar mensagens ou cupons pelo <strong>WhatsApp</strong> ou outros apps pelo menu de compartilhar.</li>
       <li>Abrir localizações no <strong>Google Maps</strong> ou perfis em <strong>redes sociais</strong>.</li>
       <li>Exportar <strong>PDFs</strong>, imagens ou <strong>cópias de segurança</strong> para o destino que você escolher.</li>
     </ul>
+    <p><strong>Cópia automática no Google Drive (opcional):</strong> se você ativar em Ajustes, o app envia uma cópia de segurança dos seus dados (clientes, telefones, agendamentos, caixa, equipe e promoções) para <strong>a sua própria conta do Google Drive</strong>, criptografada durante o envio. Ele só pede ao Google acesso aos arquivos que o próprio app cria (<em>drive.file</em>): não pode ver nem alterar seus outros arquivos. No seu Drive ficam dois arquivos, a última cópia e a anterior. A cópia vai direto do seu celular para o seu Drive, sem passar por servidores nossos, e nós não temos acesso a ela. Você pode desativar quando quiser em Ajustes, apagar os arquivos do seu Drive e remover a permissão nas configurações da sua conta Google.</p>
     <p>Depois que a informação sai do BarberOS, ela fica sujeita à política de privacidade do serviço que você escolheu.</p>
   </section>
 
