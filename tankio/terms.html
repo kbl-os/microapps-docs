@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <style>
-    :root { color-scheme: dark; --bg: #09090B; --card: #121215; --line: #27272A; --text: #FAFAFA; --muted: #A1A1AA; --cyan: #22D3EE; --cyan-soft: rgba(34, 211, 238, .12); --cyan-press: rgba(34, 211, 238, .22); --cyan-line: rgba(34, 211, 238, .45); }
+    :root { color-scheme: dark; --bg: #09090B; --card: #121215; --line: #27272A; --text: #FAFAFA; --muted: #A1A1AA; --accent: #F97316; --accent-soft: rgba(249, 115, 22, .12); --accent-press: rgba(249, 115, 22, .22); --accent-line: rgba(249, 115, 22, .45); }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.65; }
     header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -18,16 +18,16 @@
     .brand img { border-radius: 9px; }
     .langs { display: flex; gap: 6px; }
     .langs button { border: 1px solid var(--line); background: var(--card); color: var(--muted); font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-    .langs button[aria-pressed="true"] { background: var(--cyan-press); border-color: var(--cyan-line); color: var(--cyan); }
+    .langs button[aria-pressed="true"] { background: var(--accent-press); border-color: var(--accent-line); color: var(--accent); }
     main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
     article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
     h1 { font-size: 1.6rem; margin: 0 0 4px; }
-    h2 { font-size: 1.1rem; margin: 28px 0 8px; color: var(--cyan); }
+    h2 { font-size: 1.1rem; margin: 28px 0 8px; color: var(--accent); }
     .meta { color: var(--muted); font-size: .9rem; margin: 0 0 16px; }
-    .highlight { background: var(--cyan-soft); border: 1px solid var(--cyan-line); padding: 12px 16px; border-radius: 8px; }
+    .highlight { background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 12px 16px; border-radius: 8px; }
     ul { padding-left: 20px; }
     li { margin-bottom: 6px; }
-    a { color: var(--cyan); }
+    a { color: var(--accent); }
     footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 20px 32px; }
     [hidden] { display: none !important; }
     @media (max-width: 480px) { article { padding: 18px; } h1 { font-size: 1.35rem; } }
