@@ -239,7 +239,7 @@
   </section>
 </article>
 
-<footer>© 2026 BarberOS</footer>
+<footer>© <span id="year">2026</span> BarberOS</footer>
 </main>
 
 <script>
@@ -255,6 +255,7 @@
   document.querySelectorAll('nav button').forEach(function (b) {
     b.addEventListener('click', function () { setLang(b.dataset.lang); });
   });
+  document.getElementById('year').textContent = new Date().getFullYear();
   var nav = (navigator.language || 'es').slice(0, 2).toLowerCase();
   setLang(langs.indexOf(nav) >= 0 ? nav : 'es');
 })();
