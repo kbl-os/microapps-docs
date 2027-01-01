@@ -239,7 +239,7 @@
     <p>Dúvidas: <a href="mailto:appsoporte177@gmail.com">appsoporte177@gmail.com</a>. Esta política é regida pelas leis da República Argentina.</p>
   </article>
 
-  <footer>© 2026 Jornada Neta · El señor es mi pastor Studio</footer>
+  <footer>© <span id="year">2027</span> Jornada Neta · El señor es mi pastor Studio</footer>
 </main>
 <script>
 (function () {
@@ -271,6 +271,7 @@
   var inicial = normalizar(new URLSearchParams(window.location.search).get('lang')) ||
     normalizar(navigator.language) || 'es';
   aplicar(inicial, false);
+  document.getElementById('year').textContent = new Date().getFullYear();
   document.querySelectorAll('nav.lang button').forEach(function (b) {
     b.addEventListener('click', function () { aplicar(b.getAttribute('data-set'), true); });
   });
